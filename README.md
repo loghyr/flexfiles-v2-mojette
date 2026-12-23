@@ -43,8 +43,9 @@ into a larger publication cluster.
 
 The existing [proxy](https://github.com/ietf-wg-nfsv4/flexfiles-v2-proxy-server)
 and [delta-write](https://github.com/ietf-wg-nfsv4/flexfiles-v2-delta-writes)
-companions remain separate. Their references to the parent draft
-will require migration before submission of the split family.
+companions remain separate. Their source citations now identify the
+owning split specifications. Submission and publication are separate
+steps.
 
 ## Provenance
 
