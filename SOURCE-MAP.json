@@ -1,0 +1,74 @@
+{
+  "source": "draft-haynes-nfsv4-flexfiles-v2.md",
+  "source_commit": "c3bf1ac8c101",
+  "source_sha256": "c537369c8c9b3f78aaa03dd55b7e40583ec9dfe8cefeb5a1b0482d2b968b62f3",
+  "document": "draft-haynes-nfsv4-flexfiles-v2-mojette",
+  "editorial_rewrites": [],
+  "sections": [
+    {
+      "heading": "Mojette Transform Encoding (FFV2_ENCODING_MOJETTE_SYSTEMATIC, FFV2_ENCODING_MOJETTE_NON_SYSTEMATIC)",
+      "owner": "mojette",
+      "level": 2,
+      "sha256": "6a47852c3af062db3e4acc78a9bed66f93de17fd4274faa7750ab54272ad69e1"
+    },
+    {
+      "heading": "Overview",
+      "owner": "mojette",
+      "level": 3,
+      "sha256": "6365755f97da9357bfe4ed7903cecb93fbd09f1439b071eba242e72f4cf8f792"
+    },
+    {
+      "heading": "Grid Structure",
+      "owner": "mojette",
+      "level": 3,
+      "sha256": "7b1394e62f8c796855d80df898271fc704ab8de0b29b6835aefd7bea164cee58"
+    },
+    {
+      "heading": "Directions",
+      "owner": "mojette",
+      "level": 3,
+      "sha256": "4b23b0d9f4aec3f570d47e23a614ff5a774b349d54d0dde3f80aa7c112540ac7"
+    },
+    {
+      "heading": "Forward Transform (Encoding)",
+      "owner": "mojette",
+      "level": 3,
+      "sha256": "2d78e3019c75f83edf7f0449f076afc3671d3b8a789f71b1b5af7c6365c4152e"
+    },
+    {
+      "heading": "Katz Reconstruction Criterion",
+      "owner": "mojette",
+      "level": 3,
+      "sha256": "6e902f569aafbe8f66b2cefb2b0d52963615942a3e260504dc808a98e2cbf696"
+    },
+    {
+      "heading": "Inverse Transform (Decoding)",
+      "owner": "mojette",
+      "level": 3,
+      "sha256": "69b1ee161dc7719c917ae032cf205a11f61a7220fad5eafcb81de66114036804"
+    },
+    {
+      "heading": "Systematic Mojette",
+      "owner": "mojette",
+      "level": 3,
+      "sha256": "208ea6bf83a7aa3e76482ae3179e9483731e42d9898406660687f06393b016db"
+    },
+    {
+      "heading": "Non-Systematic Mojette",
+      "owner": "mojette",
+      "level": 3,
+      "sha256": "c3a9f38c2d4ba14cb3c0caeaa316da39fe72600bb52fa24ce3adc42af45d0bce"
+    },
+    {
+      "heading": "Mojette Shard Sizes and Layout",
+      "owner": "mojette",
+      "level": 3,
+      "sha256": "20cd0411c6c7f0f3c3a09aa723af87db5091aac45433ff98562704c0b29f9beb"
+    },
+    {
+      "heading": "Requirements Language",
+      "owner": "all",
+      "treatment": "BCP 14 boilerplate"
+    }
+  ]
+}
