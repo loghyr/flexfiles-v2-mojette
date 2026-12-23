@@ -4,6 +4,28 @@
   "source_sha256": "c537369c8c9b3f78aaa03dd55b7e40583ec9dfe8cefeb5a1b0482d2b968b62f3",
   "document": "draft-haynes-nfsv4-flexfiles-v2-mojette",
   "editorial_rewrites": [],
+  "publication_wording_rules": [
+    [
+      "\\b(this)(\\s+)draft(\\s+extends)\\b",
+      "\\1\\2specification\\3"
+    ],
+    [
+      "\\b(this)(\\s+)draft(\\s+(?:uses|allows))\\b",
+      "\\1\\2protocol\\3"
+    ],
+    [
+      "\\b(this)(\\s+)draft\\b",
+      "\\1\\2document"
+    ],
+    [
+      "\\b(proxy[ -]server)(\\s+)draft\\b",
+      "\\1\\2document"
+    ],
+    [
+      "\\b(either)(\\s+)draft\\b",
+      "\\1\\2document"
+    ]
+  ],
   "sections": [
     {
       "heading": "Mojette Transform Encoding (FFV2_ENCODING_MOJETTE_SYSTEMATIC, FFV2_ENCODING_MOJETTE_NON_SYSTEMATIC)",
