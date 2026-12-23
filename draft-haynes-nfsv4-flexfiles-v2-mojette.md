@@ -112,6 +112,9 @@ The layout and chunk protocol are specified in
 {{I-D.haynes-nfsv4-flexfiles-v2-layout}} and
 {{I-D.haynes-nfsv4-flexfiles-v2-chunks}}.
 
+The encoding framework and registry are specified in
+{{I-D.haynes-nfsv4-flexfiles-v2-encoding-registry}}.
+
 # Requirements Language
 
 {::boilerplate bcp14-tagged}

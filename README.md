@@ -23,10 +23,11 @@ It does not submit a draft or publish a website.
 ## Family and review sequence
 
 Requirements and Rationale goes first. Layout and Chunks form a
-coordinated review group; Encoding Registry, Reed-Solomon, and
-Mojette form another. Documents may be scheduled on different IESG
-telechats. Actual normative references determine publication holds
-and can connect these editorial groups into a larger publication cluster.
+coordinated review group. Encoding Framework and Registry and the
+individual encoding specifications form another. Documents may be
+scheduled on different IESG telechats. Actual normative references
+determine publication holds and can connect these editorial groups
+into a larger publication cluster.
 
 - [Requirements and Rationale for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-requirements)
 - [The Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-layout)
@@ -34,6 +35,10 @@ and can connect these editorial groups into a larger publication cluster.
 - [Encoding Framework and Registry for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-encoding-registry)
 - [Reed-Solomon Vandermonde Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-rs-vandermonde)
 - [Mojette Transform Encodings for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-mojette)
+- [PASSTHROUGH Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-passthrough)
+- [REPLICATED Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-replicated)
+- [XOR Parity Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-xor-parity)
+- [Linux md RAID Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-linux-md-raid)
 - [pNFS Trusted Stateid Control Protocol](https://github.com/loghyr/trusted-stateids)
 
 The existing [proxy](https://github.com/ietf-wg-nfsv4/flexfiles-v2-proxy-server)
