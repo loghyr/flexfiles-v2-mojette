@@ -1,5 +1,5 @@
 ---
-title: Mojette Transform Encodings for the Flexible File Version 2 Layout Type
+title: Mojette Transform Encodings
 abbrev: Mojette Encodings
 docname: draft-haynes-nfsv4-flexfiles-v2-mojette-latest
 category: std
@@ -28,30 +28,8 @@ author:
   email: loghyr@gmail.com
   org: Hammerspace
 normative:
-  I-D.haynes-nfsv4-flexfiles-v2:
-    title: Parallel NFS (pNFS) Flexible File Layout Version 2
-    author:
-    - ins: T. Haynes
-      name: Thomas Haynes
-    seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-10
-    date: '2026-12-24'
-    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-10
-    display: BASE
-  I-D.haynes-nfsv4-flexfiles-v2-chunks:
-    title: Chunk Substrate and Operations for the Flexible File Version 2 Layout
-      Type
-    author:
-    - ins: T. Haynes
-      name: Thomas Haynes
-    seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-chunks-00
-    date: '2026-12-24'
-    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-chunks-00
-    display: CHUNKS
   I-D.haynes-nfsv4-flexfiles-v2-encoding-registry:
-    title: Encoding Framework and Registry for the Flexible File Version 2 Layout
-      Type
+    title: Encoding Framework and Registry
     author:
     - ins: T. Haynes
       name: Thomas Haynes
@@ -92,9 +70,7 @@ submissiontype: IETF
 
 --- abstract
 
-This document specifies the systematic and non-systematic Mojette Transform encodings for the Flexible File Version 2 Layout Type.
-It is part of a family of specifications extending Parallel NFS
-(pNFS), which separates metadata management from data access.
+This document specifies the systematic and non-systematic Mojette Transform encodings on byte blocks.
 
 --- note_Note_to_Readers
 
@@ -105,14 +81,15 @@ consensus. Source and discussion information appear above.
 
 # Introduction
 
-Parallel NFS (pNFS) separates file metadata management from data
-access on storage devices. This document specifies the systematic and non-systematic Mojette Transform encodings for the Flexible File Version 2 Layout Type.
+An encoding maps input bytes to an ordered collection of output shards.
+Consuming protocols define parameter
+carriage, framing, placement, access control, and repair operations.
 
-The layout and chunk protocol are specified in
-{{I-D.haynes-nfsv4-flexfiles-v2}} and
-{{I-D.haynes-nfsv4-flexfiles-v2-chunks}}.
+In this document, k and m denote data and redundancy shard counts;
+replication uses N for the copy count. The design motivation is
+recorded in {{I-D.haynes-nfsv4-flexfiles-v2-requirements}}.
 
-The encoding framework and registry are specified in
+The encoding framework and registry are defined in
 {{I-D.haynes-nfsv4-flexfiles-v2-encoding-registry}}.
 
 # Requirements Language
@@ -304,8 +281,7 @@ inverse.  Implementations MAY instead use the geometry-driven
 inverse of {{NORMAND}}, which precomputes a recurrence over the
 sorted projection slopes and walks each line once: it eliminates
 the inner singleton search and runs substantially faster on the
-parameter ranges typical of flexible file v2 layout deployments (high redundancy,
-wide stripes), with no change to the shards or to the
+parameter ranges with high redundancy and wide stripes, with no change to the shards or to the
 reconstructed plaintext.
 
 ## Systematic Mojette
@@ -375,43 +351,18 @@ Projection sizes:
 | (3, 1) | 521 | 4168 |
 {: #tbl-mojette-proj-sizes title="Mojette projection sizes for 4+2, 4KB shards, W=8"}
 
-Chunk sizing for variable-length projections:
-
-: When a projection shard is written via `CHUNK_WRITE` /
-  `CHUNK_FINALIZE` / `CHUNK_COMMIT`, the shard is divided into
-  chunks by the following mapping.  Let `shard_bytes = B * W`
-  be the projection shard's total byte size (where B is the
-  number of bins per the B formula above
-  ({{tbl-mojette-proj-sizes}} uses it) applied to the shard's
-  direction (p, q) and the grid dimensions (P, Q)):
-
-  - `num_chunks = ceil(shard_bytes / chunk_size)`
-  - Chunk `j` (for j = 0..num_chunks-1) covers the shard byte
-    range `[j * chunk_size, min((j+1) * chunk_size,
-    shard_bytes))`.
-  - The final chunk (chunk `num_chunks - 1`) MAY be shorter
-    than `chunk_size` if `shard_bytes` is not a multiple of
-    `chunk_size`; all other chunks are exactly `chunk_size`
-    bytes.
-
-The `chunk_size` value is a per-mirror parameter and does not
-vary across the parity projections of a single file, even
-though the shard sizes vary.  For a file with parity
-projections of sizes `S_i = B_i * W`, the number of chunks per
-shard is `ceil(S_i / chunk_size)` per shard; a reader that
-requests chunk offset `>= S_i` on shard i receives
-`NFS4ERR_PAYLOAD_LOST` (per {{Section 8.1.5 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}) with a
-short read reporting the shard's true byte length.
-
 # Security Considerations
 
-An encoding provides redundancy against data loss. It does not
-authenticate a writer or establish the integrity of reconstructed
-data. The chunk checksum, authorization, and repair validation
-requirements in {{I-D.haynes-nfsv4-flexfiles-v2-chunks}} and
-{{I-D.haynes-nfsv4-flexfiles-v2}} apply to each encoding defined here.
-An implementation validates the layout's geometry and bounds
-before allocating buffers or processing encoded data.
+Redundancy does not authenticate an encoder or establish the integrity
+of reconstructed content. These transformations supply no access
+control, transport protection, or version-selection mechanism.
+Consuming protocols provide those mechanisms where required.
+
+Implementations MUST validate parameter bounds, shard indices, lengths,
+and arithmetic before allocating buffers or processing encoded input.
+Resource limits MUST account for the encoded output and reconstruction
+working space. Invalid input MUST NOT cause unchecked allocation or
+out-of-bounds access.
 
 # IANA Considerations
 
