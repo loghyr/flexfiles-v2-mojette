@@ -30,7 +30,7 @@ determine publication holds and can connect these editorial groups
 into a larger publication cluster.
 
 - [Requirements and Rationale for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-requirements)
-- [The Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-layout)
+- [The Flexible File Version 2 Layout Type](https://github.com/ietf-wg-nfsv4/flexfiles-v2)
 - [Chunk Substrate and Operations for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-chunks)
 - [Encoding Framework and Registry for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-encoding-registry)
 - [Reed-Solomon Vandermonde Encoding for the Flexible File Version 2 Layout Type](https://github.com/loghyr/flexfiles-v2-rs-vandermonde)
@@ -55,3 +55,14 @@ section ownership and hashes. The historical split supplied the
 boundaries; the extracted protocol text comes from the current source.
 Operation numbers, error values, flags, and wire declarations are
 preserved. See [STYLE.md](STYLE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+
+## Submission and publication identity
+
+The base remains draft-haynes-nfsv4-flexfiles-v2 and continues its
+revision history; the separate layout-named candidate is retired.
+Trusted Stateids and Requirements are independent publication groups.
+The base, Chunks, Registry, six encoding documents, Proxy, and Delta
+form one eleven-document normative dependency component. The versioned
+submission set and exact graph are recorded in the Requirements
+repository's PUBLICATION-PLAN.md and PUBLICATION-PLAN.json.

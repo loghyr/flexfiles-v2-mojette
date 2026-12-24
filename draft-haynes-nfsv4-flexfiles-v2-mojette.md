@@ -25,9 +25,19 @@ venue:
 author:
 - ins: T. Haynes
   name: Thomas Haynes
-  organization: Hammerspace
   email: loghyr@gmail.com
+  org: Hammerspace
 normative:
+  I-D.haynes-nfsv4-flexfiles-v2:
+    title: Parallel NFS (pNFS) Flexible File Layout Version 2
+    author:
+    - ins: T. Haynes
+      name: Thomas Haynes
+    seriesinfo:
+      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-10
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-10
+    display: BASE
   I-D.haynes-nfsv4-flexfiles-v2-chunks:
     title: Chunk Substrate and Operations for the Flexible File Version 2 Layout
       Type
@@ -36,8 +46,8 @@ normative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-chunks-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-chunks
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-chunks-00
     display: CHUNKS
   I-D.haynes-nfsv4-flexfiles-v2-encoding-registry:
     title: Encoding Framework and Registry for the Flexible File Version 2 Layout
@@ -47,19 +57,9 @@ normative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-encoding-registry-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-encoding-registry
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-encoding-registry-00
     display: ENCODINGS
-  I-D.haynes-nfsv4-flexfiles-v2-layout:
-    title: The Flexible File Version 2 Layout Type
-    author:
-    - ins: T. Haynes
-      name: Thomas Haynes
-    seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-layout-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-layout
-    display: LAYOUT
 informative:
   I-D.haynes-nfsv4-flexfiles-v2-requirements:
     title: Requirements and Rationale for the Flexible File Version 2 Layout
@@ -69,8 +69,8 @@ informative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-requirements-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-requirements
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-requirements-00
     display: REQUIREMENTS
   KATZ:
     title: Questions of Uniqueness and Resolution in Reconstruction from Projections
@@ -109,7 +109,7 @@ Parallel NFS (pNFS) separates file metadata management from data
 access on storage devices. This document specifies the systematic and non-systematic Mojette Transform encodings for the Flexible File Version 2 Layout Type.
 
 The layout and chunk protocol are specified in
-{{I-D.haynes-nfsv4-flexfiles-v2-layout}} and
+{{I-D.haynes-nfsv4-flexfiles-v2}} and
 {{I-D.haynes-nfsv4-flexfiles-v2-chunks}}.
 
 The encoding framework and registry are specified in
@@ -409,7 +409,7 @@ An encoding provides redundancy against data loss. It does not
 authenticate a writer or establish the integrity of reconstructed
 data. The chunk checksum, authorization, and repair validation
 requirements in {{I-D.haynes-nfsv4-flexfiles-v2-chunks}} and
-{{I-D.haynes-nfsv4-flexfiles-v2-layout}} apply to each encoding defined here.
+{{I-D.haynes-nfsv4-flexfiles-v2}} apply to each encoding defined here.
 An implementation validates the layout's geometry and bounds
 before allocating buffers or processing encoded data.
 
